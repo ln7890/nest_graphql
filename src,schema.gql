@@ -1,0 +1,43 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  """Example field (placeholder)"""
+  ID: ID!
+  name: String!
+  email: String!
+}
+
+type Car {
+  """Example field (placeholder)"""
+  id: ID!
+  name: String!
+  speed: Float!
+  ownerId: Int
+  owners: [User!]!
+}
+
+type Query {
+  user(id: Int!): User!
+  cars: [Car!]!
+  car(id: Int!): Car!
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  removeUser(id: Int!): User!
+  createCar(createCarInput: CreateCarInput!): Car!
+  removeCar(id: Int!): Car!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+}
+
+input CreateCarInput {
+  name: String!
+  speed: Int!
+  ownerId: Int
+}
